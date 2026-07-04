@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Alecsander Campos</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="login-section" class="login-section">
+        <div class="login-container">
+            <div class="login-header">
+                <h1 class="login-title">🔐 Painel Administrativo</h1>
+                <p class="login-subtitle">Faça login para gerenciar seu portfólio</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" required placeholder="Digite seu usuário">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required placeholder="Digite sua senha">
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <p id="login-error" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Section -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-brand">
+                <a href="index.html" class="admin-home-link">
+                    <span class="brand-text">AC Admin</span>
+                </a>
+            </div>
+            <div class="admin-user-info">
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                    <span>🏠</span>
+                    <span>Ver Site</span>
+                </a>
+                <span class="admin-username">Admin</span>
+                <button id="logout-btn" class="btn btn-secondary btn-sm">Sair</button>
+            </div>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="about">
+                <span class="tab-icon">👨‍💻</span>
+                <span class="tab-label">Sobre</span>
+            </button>
+            <button class="tab-btn" data-tab="competencies">
+                <span class="tab-icon">🛠️</span>
+                <span class="tab-label">Competências</span>
+            </button>
+            <button class="tab-btn" data-tab="certificates">
+                <span class="tab-icon">📜</span>
+                <span class="tab-label">Certificados</span>
+            </button>
+            <button class="tab-btn" data-tab="projects">
+                <span class="tab-icon">📂</span>
+                <span class="tab-label">Projetos</span>
+            </button>
+            <button class="tab-btn" data-tab="videos">
+                <span class="tab-icon">🎥</span>
+                <span class="tab-label">Vídeos</span>
+            </button>
+            <button class="tab-btn" data-tab="contacts">
+                <span class="tab-icon">✉️</span>
+                <span class="tab-label">Contatos</span>
+            </button>
+            <button class="tab-btn" data-tab="resume">
+                <span class="tab-icon">📄</span>
+                <span class="tab-label">Currículo</span>
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tabs-content">
+            <!-- About Tab -->
+            <div id="about-tab" class="tab-content active">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Seção Sobre</h2>
+                    <button class="btn btn-primary" onclick="openModal('about')">Editar Informações</button>
+                </div>
+                <div id="about-content" class="items-list"></div>
+            </div>
+
+            <!-- Competencies Tab -->
+            <div id="competencies-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Competências Técnicas</h2>
+                    <button class="btn btn-primary" onclick="openModal('competency')">+ Adicionar Competência</button>
+                </div>
+                <div id="competencies-list" class="items-list"></div>
+            </div>
+
+            <!-- Certificates Tab -->
+            <div id="certificates-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Certificados</h2>
+                    <button class="btn btn-primary" onclick="openModal('certificate')">+ Adicionar Certificado</button>
+                </div>
+                <div id="certificates-list" class="items-list"></div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="projects-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Projetos em Destaque</h2>
+                    <button class="btn btn-primary" onclick="openModal('project')">+ Adicionar Projeto</button>
+                </div>
+                <div id="projects-list" class="items-list"></div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div id="videos-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Vídeos</h2>
+                    <button class="btn btn-primary" onclick="openModal('video')">+ Adicionar Vídeo</button>
+                </div>
+                <div id="videos-list" class="items-list"></div>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div id="contacts-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Contatos e Redes</h2>
+                    <button class="btn btn-primary" onclick="openModal('contact')">+ Adicionar Contato</button>
+                </div>
+                <div id="contacts-list" class="items-list"></div>
+            </div>
+
+            <!-- Resume Tab -->
+            <div id="resume-tab" class="tab-content">
+                <div class="tab-header">
+                    <h2 class="tab-title">Gerenciar Currículo</h2>
+                    <button class="btn btn-primary" onclick="openModal('resume')">Editar Currículo</button>
+                </div>
+                <div id="resume-content" class="items-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">Adicionar Item</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
